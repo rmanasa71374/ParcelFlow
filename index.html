@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParcelFlow – Package Delivery Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ParcelFlow</span>
+          <span class="brand-tag">Delivery Ops · PS29</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-group-label">Operations</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-section="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="9" x="3" y="3" rx="1.5" />
+              <rect width="7" height="5" x="14" y="3" rx="1.5" />
+              <rect width="7" height="9" x="14" y="12" rx="1.5" />
+              <rect width="7" height="5" x="3" y="16" rx="1.5" />
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="register-package">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+              <rect width="18" height="18" x="3" y="3" rx="3" />
+            </svg>
+          </span>
+          <span class="nav-label">Register Package</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="all-packages">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.29 7 12 12 20.71 7" />
+              <line x1="12" x2="12" y1="22" y2="12" />
+            </svg>
+          </span>
+          <span class="nav-label">All Packages</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="delivery-personnel">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span class="nav-label">Delivery Personnel</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="assign-package">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3h5v5" />
+              <path d="M8 3H3v5" />
+              <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+              <path d="m15 9 6-6" />
+            </svg>
+          </span>
+          <span class="nav-label">Assign Package</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="delivery-status">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+              <path d="M15 18H9" />
+              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+              <circle cx="17" cy="18" r="2" />
+              <circle cx="7" cy="18" r="2" />
+            </svg>
+          </span>
+          <span class="nav-label">Delivery Status</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="track-package">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M11 8v3l2 2" />
+            </svg>
+          </span>
+          <span class="nav-label">Track Package</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="delivery-reports">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+          </span>
+          <span class="nav-label">Delivery Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="system-pill-text">
+            <span class="system-pill-title">Workspace Ready</span>
+            <span class="system-pill-sub">Linked-Store · Step 1</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Mobile Header -->
+      <header class="mobile-topbar">
+        <button id="sidebar-open-btn" class="icon-btn" type="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+        <span class="mobile-brand">ParcelFlow</span>
+        <span id="mobile-section-label" class="mobile-section-pill">Dashboard</span>
+      </header>
+
+      <main class="main-content">
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section id="section-dashboard" class="view-section active" aria-labelledby="dashboard-heading">
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Operations Overview</span>
+              <h1 id="dashboard-heading" class="page-title">Welcome back to ParcelFlow</h1>
+              <p class="page-subtitle">Monitor package intake, dispatch queues, and active deliveries from one workspace.</p>
+            </div>
+            <div class="dashboard-hero-actions">
+              <div class="floating-illustration" aria-hidden="true">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="18" width="44" height="34" rx="8" fill="#DCEFE3" stroke="#69A98A" stroke-width="2.2" />
+                  <path d="M10 26H54" stroke="#69A98A" stroke-width="2.2" />
+                  <path d="M27 18V32L32 29L37 32V18" fill="#A8D5BA" stroke="#69A98A" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="48" cy="14" r="6" fill="#69A98A" />
+                  <path d="M45.5 14L47.3 15.8L50.8 12.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="date-badge" aria-label="Current Date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                  <line x1="16" x2="16" y1="2" y2="6" />
+                  <line x1="8" x2="8" y1="2" y2="6" />
+                  <line x1="3" x2="21" y1="10" y2="10" />
+                </svg>
+                <span id="current-date-display">Loading date…</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Four Statistics Cards -->
+          <div class="stats-grid" aria-label="Package Statistics">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Packages</span>
+                <span class="stat-icon stat-icon-neutral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-total-packages" class="stat-value">0</div>
+              <div class="stat-meta">Registered in linked store</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Pending Deliveries</span>
+                <span class="stat-icon stat-icon-soft" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-pending-deliveries" class="stat-value">0</div>
+              <div class="stat-meta">Awaiting dispatch assignment</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">In Transit</span>
+                <span class="stat-icon stat-icon-accent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                    <path d="M15 18H9" />
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                    <circle cx="17" cy="18" r="2" />
+                    <circle cx="7" cy="18" r="2" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-in-transit" class="stat-value">0</div>
+              <div class="stat-meta">Active on delivery routes</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Completed Deliveries</span>
+                <span class="stat-icon stat-icon-success" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </span>
+              </div>
+              <div id="stat-completed-deliveries" class="stat-value">0</div>
+              <div class="stat-meta">Successfully delivered</div>
+            </article>
+          </div>
+
+          <!-- Quick Actions -->
+          <section class="card quick-actions-card" aria-label="Quick Actions">
+            <div class="card-header-inline">
+              <div>
+                <h2 class="card-title">Quick Actions</h2>
+                <p class="card-subtitle">Jump directly to core delivery management workflows</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="btn btn-primary" type="button" data-navigate="register-package">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                Register New Package
+              </button>
+              <button class="btn btn-secondary" type="button" data-navigate="track-package">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                Track Package
+              </button>
+              <button class="btn btn-outline" type="button" data-navigate="delivery-personnel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+                Manage Personnel
+              </button>
+              <button class="btn btn-outline" type="button" data-navigate="assign-package">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 3h5v5" />
+                  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                  <path d="m15 9 6-6" />
+                </svg>
+                Assign Package
+              </button>
+              <button class="btn btn-outline" type="button" data-navigate="delivery-reports">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                View Delivery Reports
+              </button>
+            </div>
+          </section>
+
+          <!-- Dashboard Lower Grid: Recent Packages + Delivery Status Overview -->
+          <div class="dashboard-lower-grid">
+            <!-- Recent Packages Table -->
+            <section class="card table-card" aria-labelledby="recent-packages-title">
+              <div class="card-header">
+                <div>
+                  <h2 id="recent-packages-title" class="card-title">Recent Packages</h2>
+                  <p class="card-subtitle">Latest shipments entered into the ParcelFlow queue</p>
+                </div>
+                <button class="btn-link" type="button" data-navigate="all-packages">View all</button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tracking ID</th>
+                      <th>Recipient</th>
+                      <th>Destination</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-packages-tbody">
+                    <tr class="empty-table-row">
+                      <td colspan="5">
+                        <div class="empty-state compact">
+                          <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                              <path d="m3.3 7 8.7 5 8.7-5" />
+                              <path d="M12 22V12" />
+                            </svg>
+                          </div>
+                          <h3>No recent packages yet</h3>
+                          <p>Packages registered in the system will appear here automatically.</p>
+                          <button class="btn btn-secondary btn-sm" type="button" data-navigate="register-package">
+                            Go to Register Package
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Delivery Status Overview -->
+            <section class="card status-overview-card" aria-labelledby="status-overview-title">
+              <div class="card-header">
+                <div>
+                  <h2 id="status-overview-title" class="card-title">Delivery Status Overview</h2>
+                  <p class="card-subtitle">Live distribution across delivery stages</p>
+                </div>
+              </div>
+
+              <div class="status-bars">
+                <div class="status-bar-item">
+                  <div class="status-bar-label">
+                    <span>Pending Dispatch</span>
+                    <span id="overview-pending-pct">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="overview-pending-bar" class="progress-fill progress-pending" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div class="status-bar-item">
+                  <div class="status-bar-label">
+                    <span>In Transit</span>
+                    <span id="overview-transit-pct">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="overview-transit-bar" class="progress-fill progress-transit" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div class="status-bar-item">
+                  <div class="status-bar-label">
+                    <span>Completed</span>
+                    <span id="overview-completed-pct">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="overview-completed-bar" class="progress-fill progress-completed" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="overview-empty-note">
+                <span id="overview-status-badge" class="badge badge-neutral">Awaiting Data</span>
+                <p id="overview-status-text">Status percentages update dynamically as packages are added and dispatched.</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Day-wise Delivery Reports -->
+          <section class="card day-reports-section" aria-labelledby="day-reports-title">
+            <div class="day-reports-header">
+              <div>
+                <span class="eyebrow">Daily Breakdown</span>
+                <h2 id="day-reports-title" class="card-title">Day-wise Delivery Reports</h2>
+                <p class="card-subtitle">Inspect registrations and deliveries for a specific calendar date.</p>
+              </div>
+              <div class="day-reports-controls">
+                <label for="day-report-date" class="sr-only">Reporting Date</label>
+                <input id="day-report-date" class="day-date-input" type="date" />
+                <button id="export-day-csv-btn" class="btn btn-secondary btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  Export Day CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="day-stats-grid" aria-label="Selected Date Statistics">
+              <article class="day-stat-box">
+                <span class="stat-label">Registered on Date</span>
+                <div id="day-stat-registered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Delivered on Date</span>
+                <div id="day-stat-delivered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Pending (Day's Intake)</span>
+                <div id="day-stat-pending" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">In Transit (Day's Intake)</span>
+                <div id="day-stat-transit" class="day-stat-value">0</div>
+              </article>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Package ID</th>
+                    <th>Tracking ID</th>
+                    <th>Sender Name</th>
+                    <th>Receiver Name</th>
+                    <th>Assigned Agent</th>
+                    <th>Delivery Status</th>
+                    <th>Registration Date</th>
+                    <th>Delivered Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="day-report-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== 2. REGISTER PACKAGE ==================== -->
+        <section id="section-register-package" class="view-section" aria-labelledby="register-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Intake &amp; Dispatch</span>
+              <h1 id="register-heading" class="page-title">Register Package</h1>
+              <p class="page-subtitle">Capture sender, receiver, and parcel details to generate a Tracking ID.</p>
+            </div>
+            <span class="badge badge-accent">Linked-List Intake</span>
+          </header>
+
+          <div id="register-success-banner" class="success-banner" role="status" aria-live="polite" hidden>
+            <div class="success-banner-content">
+              <span class="success-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div>
+                <strong class="success-banner-title">Package Registered Successfully</strong>
+                <p id="register-success-message" class="success-banner-text"></p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-navigate="all-packages">View All Packages</button>
+          </div>
+
+          <div class="register-grid">
+            <form id="register-package-form" class="card form-card" novalidate>
+              <div class="form-section">
+                <h2 class="form-section-title">Sender Information</h2>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="sender-name">Sender Name <span class="required-mark">*</span></label>
+                    <input id="sender-name" name="senderName" type="text" placeholder="e.g., Aarav Sharma" required />
+                    <span id="error-sender-name" class="field-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="sender-phone">Sender Phone Number <span class="required-mark">*</span></label>
+                    <input id="sender-phone" name="senderPhone" type="tel" placeholder="e.g., +91 98765 43210" required />
+                    <span id="error-sender-phone" class="field-error" aria-live="polite"></span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="sender-address">Pickup Address <span class="required-mark">*</span></label>
+                  <input id="sender-address" name="pickupAddress" type="text" placeholder="Street, Hub, City, Postal Code" required />
+                  <span id="error-sender-address" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-divider"></div>
+
+              <div class="form-section">
+                <h2 class="form-section-title">Receiver Information</h2>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="recipient-name">Receiver Name <span class="required-mark">*</span></label>
+                    <input id="recipient-name" name="receiverName" type="text" placeholder="e.g., Meera Nair" required />
+                    <span id="error-recipient-name" class="field-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="recipient-phone">Receiver Phone Number <span class="required-mark">*</span></label>
+                    <input id="recipient-phone" name="receiverPhone" type="tel" placeholder="e.g., +91 91234 56789" required />
+                    <span id="error-recipient-phone" class="field-error" aria-live="polite"></span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="recipient-address">Delivery Address <span class="required-mark">*</span></label>
+                  <input id="recipient-address" name="deliveryAddress" type="text" placeholder="Destination Street, City, Postal Code" required />
+                  <span id="error-recipient-address" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-divider"></div>
+
+              <div class="form-section">
+                <h2 class="form-section-title">Package Details</h2>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="package-weight">Package Weight (kg) <span class="required-mark">*</span></label>
+                    <input id="package-weight" name="packageWeight" type="number" min="0.1" step="0.1" placeholder="e.g., 2.5" required />
+                    <span id="error-package-weight" class="field-error" aria-live="polite"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="package-priority">Priority Tier</label>
+                    <select id="package-priority" name="packagePriority">
+                      <option value="Standard">Standard</option>
+                      <option value="Express">Express</option>
+                      <option value="Same-Day">Same-Day</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="package-description">Package Description <span class="required-mark">*</span></label>
+                  <textarea id="package-description" name="packageDescription" rows="3" placeholder="Describe the package contents and any handling requirements" required></textarea>
+                  <span id="error-package-description" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="register-reset-btn" class="btn btn-outline" type="reset">Clear Form</button>
+                <button class="btn btn-primary" type="submit">Register Package</button>
+              </div>
+            </form>
+
+            <aside class="card summary-card">
+              <h2 class="card-title">Intake Architecture</h2>
+              <p class="card-subtitle">Powered by Singly Linked List &amp; LocalStorage</p>
+              <div class="info-list">
+                <div class="info-item">
+                  <span class="info-label">Primary Storage</span>
+                  <span class="info-value">PackageLinkedList</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">ID Generator</span>
+                  <span class="info-value">generatePackageId()</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Initial Status</span>
+                  <span class="info-value">Pending</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Persistence</span>
+                  <span class="info-value">LocalStorage Active</span>
+                </div>
+              </div>
+              <div class="notice-box">
+                <strong>Live Registration:</strong> Submitting this form validates all required fields, inserts a new node into <code>PackageLinkedList</code>, and persists to <code>LocalStorage</code>.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 3. ALL PACKAGES ==================== -->
+        <section id="section-all-packages" class="view-section" aria-labelledby="all-packages-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Inventory &amp; Manifest</span>
+              <h1 id="all-packages-heading" class="page-title">All Packages</h1>
+              <p class="page-subtitle">Browse, filter, and inspect every package stored in ParcelFlow.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-navigate="register-package">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              New Package
+            </button>
+          </header>
+
+          <div class="card toolbar-card">
+            <div class="search-toolbar-group">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input id="packages-search-input" type="search" placeholder="Search by Package ID, Tracking ID, Sender Name, or Receiver Name…" />
+              </div>
+              <button id="packages-search-clear" class="btn btn-outline btn-sm" type="button">Clear</button>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter packages by status">
+              <button class="filter-pill active" type="button" data-filter="all">All</button>
+              <button class="filter-pill" type="button" data-filter="Pending">Pending</button>
+              <button class="filter-pill" type="button" data-filter="In Transit">In Transit</button>
+              <button class="filter-pill" type="button" data-filter="Delivered">Delivered</button>
+            </div>
+          </div>
+
+          <section class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Package ID</th>
+                    <th>Tracking ID</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>Assigned Agent</th>
+                    <th>Delivery Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="all-packages-tbody">
+                  <tr class="empty-table-row">
+                    <td colspan="7">
+                      <div class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.29 7 12 12 20.71 7" />
+                            <line x1="12" x2="12" y1="22" y2="12" />
+                          </svg>
+                        </div>
+                        <h3>No packages in the manifest</h3>
+                        <p>Your linked package list is currently empty. Register a package to populate this directory.</p>
+                        <button class="btn btn-primary btn-sm" type="button" data-navigate="register-package">
+                          Register First Package
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== 4. DELIVERY PERSONNEL ==================== -->
+        <section id="section-delivery-personnel" class="view-section" aria-labelledby="personnel-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Fleet &amp; Couriers</span>
+              <h1 id="personnel-heading" class="page-title">Delivery Personnel</h1>
+              <p class="page-subtitle">Register delivery agents and manage their live availability status.</p>
+            </div>
+            <span id="agents-count-badge" class="badge badge-accent">0 Agents</span>
+          </header>
+
+          <div id="agent-success-banner" class="success-banner" role="status" aria-live="polite" hidden>
+            <div class="success-banner-content">
+              <span class="success-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div>
+                <strong class="success-banner-title">Delivery Agent Registered</strong>
+                <p id="agent-success-message" class="success-banner-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="personnel-grid">
+            <form id="register-agent-form" class="card form-card" novalidate>
+              <div class="card-header-inline">
+                <h2 class="card-title">Register Delivery Agent</h2>
+                <p class="card-subtitle">Agent IDs are generated automatically (e.g., AGT001).</p>
+              </div>
+
+              <div class="form-field">
+                <label for="agent-name">Agent Name <span class="required-mark">*</span></label>
+                <input id="agent-name" name="agentName" type="text" placeholder="e.g., Vikram Mehta" required />
+                <span id="error-agent-name" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="agent-phone">Phone Number <span class="required-mark">*</span></label>
+                <input id="agent-phone" name="agentPhone" type="tel" placeholder="e.g., +91 98765 43210" required />
+                <span id="error-agent-phone" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="agent-availability">Agent Availability</label>
+                <select id="agent-availability" name="agentAvailability">
+                  <option value="Available">Available</option>
+                  <option value="Unavailable">Unavailable</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-outline" type="reset">Clear</button>
+                <button class="btn btn-primary" type="submit">Register Agent</button>
+              </div>
+            </form>
+
+            <section class="card table-card" aria-labelledby="personnel-table-title">
+              <div class="card-header">
+                <div>
+                  <h2 id="personnel-table-title" class="card-title">Registered Agents</h2>
+                  <p class="card-subtitle">View courier directory and toggle shift availability</p>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Agent ID</th>
+                      <th>Agent Name</th>
+                      <th>Phone Number</th>
+                      <th>Availability</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="personnel-tbody">
+                    <tr class="empty-table-row">
+                      <td colspan="5">
+                        <div class="empty-state compact">
+                          <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                              <circle cx="9" cy="7" r="4" />
+                              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                          </div>
+                          <h3>No delivery personnel added yet</h3>
+                          <p>Use the registration form to add your first courier agent.</p>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Day-wise Delivery Reports -->
+          <section class="card day-reports-section" aria-labelledby="day-reports-title">
+            <div class="day-reports-header">
+              <div>
+                <span class="eyebrow">Daily Breakdown</span>
+                <h2 id="day-reports-title" class="card-title">Day-wise Delivery Reports</h2>
+                <p class="card-subtitle">Inspect registrations and deliveries for a specific calendar date.</p>
+              </div>
+              <div class="day-reports-controls">
+                <label for="day-report-date" class="sr-only">Reporting Date</label>
+                <input id="day-report-date" class="day-date-input" type="date" />
+                <button id="export-day-csv-btn" class="btn btn-secondary btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  Export Day CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="day-stats-grid" aria-label="Selected Date Statistics">
+              <article class="day-stat-box">
+                <span class="stat-label">Registered on Date</span>
+                <div id="day-stat-registered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Delivered on Date</span>
+                <div id="day-stat-delivered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Pending (Day's Intake)</span>
+                <div id="day-stat-pending" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">In Transit (Day's Intake)</span>
+                <div id="day-stat-transit" class="day-stat-value">0</div>
+              </article>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Package ID</th>
+                    <th>Tracking ID</th>
+                    <th>Sender Name</th>
+                    <th>Receiver Name</th>
+                    <th>Assigned Agent</th>
+                    <th>Delivery Status</th>
+                    <th>Registration Date</th>
+                    <th>Delivered Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="day-report-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== 5. ASSIGN PACKAGE ==================== -->
+        <section id="section-assign-package" class="view-section" aria-labelledby="assign-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Dispatch &amp; Routing</span>
+              <h1 id="assign-heading" class="page-title">Package Assignment</h1>
+              <p class="page-subtitle">Assign packages by internal Package ID to available delivery agents.</p>
+            </div>
+            <span class="badge badge-accent">Linked-List Dispatch</span>
+          </header>
+
+          <div id="assign-success-banner" class="success-banner" role="status" aria-live="polite" hidden>
+            <div class="success-banner-content">
+              <span class="success-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div>
+                <strong class="success-banner-title">Package Assigned Successfully</strong>
+                <p id="assign-success-message" class="success-banner-text"></p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-navigate="all-packages">View All Packages</button>
+          </div>
+
+          <div class="assign-grid">
+            <form id="assign-package-form" class="card form-card" novalidate>
+              <div class="card-header-inline">
+                <h2 class="card-title">Assign Package to Courier</h2>
+                <p class="card-subtitle">Select an internal Package ID and an available delivery agent.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="assign-package-select">Select Package (Package ID) <span class="required-mark">*</span></label>
+                <select id="assign-package-select" name="packageId">
+                  <option value="">Select a package…</option>
+                </select>
+                <span id="error-assign-package" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="assign-tracking-id-display">Corresponding Tracking ID</label>
+                <input id="assign-tracking-id-display" type="text" readonly placeholder="Auto-filled from selected Package ID" />
+              </div>
+
+              <div class="form-field">
+                <label for="assign-agent-select">Select Delivery Agent <span class="required-mark">*</span></label>
+                <select id="assign-agent-select" name="agentId">
+                  <option value="">Select an agent…</option>
+                </select>
+                <span id="error-assign-agent" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div id="reassign-confirm-wrap" class="reassign-box" hidden>
+                <label class="checkbox-label">
+                  <input id="confirm-reassignment" type="checkbox" />
+                  <span>This package already has an assigned agent. Confirm explicit reassignment.</span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-outline" type="reset">Reset</button>
+                <button class="btn btn-primary" type="submit">Assign Package</button>
+              </div>
+            </form>
+
+            <div class="assign-preview-stack">
+              <aside class="card summary-card" aria-labelledby="selected-pkg-title">
+                <h2 id="selected-pkg-title" class="card-title">Selected Package Details</h2>
+                <p class="card-subtitle">Live record from PackageLinkedList</p>
+                <div id="assign-pkg-details" class="info-list">
+                  <div class="info-item">
+                    <span class="info-label">Status</span>
+                    <span class="info-value">No package selected</span>
+                  </div>
+                </div>
+              </aside>
+
+              <aside class="card summary-card" aria-labelledby="selected-agent-title">
+                <h2 id="selected-agent-title" class="card-title">Selected Agent Details</h2>
+                <p class="card-subtitle">Live availability from Delivery Personnel</p>
+                <div id="assign-agent-details" class="info-list">
+                  <div class="info-item">
+                    <span class="info-label">Status</span>
+                    <span class="info-value">No agent selected</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. TRACK PACKAGE ==================== -->
+        <section id="section-track-package" class="view-section" aria-labelledby="track-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Live Lookup</span>
+              <h1 id="track-heading" class="page-title">Track Package</h1>
+              <p class="page-subtitle">Search by Package ID, Tracking ID, Sender Name, or Receiver Name to inspect shipment details and progress.</p>
+            </div>
+            <span class="badge badge-accent">Linked-List Lookup</span>
+          </header>
+
+          <section class="card track-search-card">
+            <div class="track-search-layout">
+              <form id="track-package-form" class="track-form" novalidate>
+                <div class="form-field" style="margin-bottom: 0;">
+                  <label for="track-id-input">Search Package</label>
+                  <div class="track-input-group">
+                    <input id="track-id-input" type="text" placeholder="Enter Package ID, Tracking ID, Sender Name, or Receiver Name…" />
+                    <button class="btn btn-primary" type="submit">Search Package</button>
+                    <button id="track-clear-btn" class="btn btn-outline" type="button">Clear Search</button>
+                  </div>
+                  <span id="error-track-id" class="field-error" aria-live="polite"></span>
+                </div>
+              </form>
+
+              <div class="floating-illustration" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" fill="#DCEFE3" />
+                  <rect x="16" y="22" width="32" height="24" rx="5" fill="#FFFFFF" stroke="#69A98A" stroke-width="2" />
+                  <path d="M16 29H48" stroke="#69A98A" stroke-width="2" />
+                  <path d="M29 22V33L32 31L35 33V22" fill="#A8D5BA" stroke="#69A98A" stroke-width="1.6" />
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section class="card track-result-card">
+            <div id="track-timeline" class="track-milestones" aria-label="Delivery Progress Timeline">
+              <div class="milestone-step upcoming" data-stage="1">
+                <span class="milestone-dot">1</span>
+                <span class="milestone-title">Package Registered</span>
+                <span class="milestone-sub">Intake recorded</span>
+              </div>
+              <div class="milestone-line" data-line="1" aria-hidden="true"></div>
+              <div class="milestone-step upcoming" data-stage="2">
+                <span class="milestone-dot">2</span>
+                <span class="milestone-title">Pending Dispatch</span>
+                <span class="milestone-sub">Awaiting courier</span>
+              </div>
+              <div class="milestone-line" data-line="2" aria-hidden="true"></div>
+              <div class="milestone-step upcoming" data-stage="3">
+                <span class="milestone-dot">3</span>
+                <span class="milestone-title">Assigned to Delivery Agent</span>
+                <span class="milestone-sub">Courier assigned</span>
+              </div>
+              <div class="milestone-line" data-line="3" aria-hidden="true"></div>
+              <div class="milestone-step upcoming" data-stage="4">
+                <span class="milestone-dot">4</span>
+                <span class="milestone-title">In Transit</span>
+                <span class="milestone-sub">On delivery route</span>
+              </div>
+              <div class="milestone-line" data-line="4" aria-hidden="true"></div>
+              <div class="milestone-step upcoming" data-stage="5">
+                <span class="milestone-dot">5</span>
+                <span class="milestone-title">Delivered</span>
+                <span class="milestone-sub">Completed</span>
+              </div>
+            </div>
+
+            <div id="track-idle-state" class="empty-state compact">
+              <h3>Search for a package to inspect shipment progress</h3>
+              <p>Sequential lookup across <code>PackageLinkedList</code> supports Package ID, Tracking ID, Sender Name, and Receiver Name.</p>
+            </div>
+
+            <div id="track-not-found" class="not-found-card" hidden>
+              <h3>No packages found</h3>
+              <p id="track-not-found-msg">No packages matched your search query. Try another Package ID, Tracking ID, or name.</p>
+            </div>
+
+            <div id="track-matches-panel" class="track-matches-panel" hidden>
+              <div class="track-matches-header">
+                <h2 class="track-subcard-title" style="margin-bottom: 0;">Matching Packages</h2>
+                <span id="track-matches-count" class="badge badge-accent">0 Matches</span>
+              </div>
+              <p class="card-subtitle" style="margin-bottom: 12px;">Multiple packages matched your search. Select one to view its full details and timeline.</p>
+              <div id="track-matches-list" class="track-matches-list"></div>
+            </div>
+
+            <div id="track-details-grid" class="track-details-grid" hidden>
+              <div class="track-subcard">
+                <h2 class="track-subcard-title">Package Information</h2>
+                <div id="track-package-info" class="info-list" style="margin: 0;"></div>
+              </div>
+              <div class="track-subcard">
+                <h2 class="track-subcard-title">Delivery Personnel</h2>
+                <div id="track-agent-info" class="info-list" style="margin: 0 0 16px;"></div>
+                <div class="track-sim-note">
+                  <strong>Simulated Tracking Timeline:</strong> Progress stages are derived directly from live package status and agent assignment (no live GPS integration).
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== 7. DELIVERY STATUS MANAGEMENT ==================== -->
+        <section id="section-delivery-status" class="view-section" aria-labelledby="status-mgmt-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Lifecycle Control</span>
+              <h1 id="status-mgmt-heading" class="page-title">Delivery Status Management</h1>
+              <p class="page-subtitle">Find a package by internal Package ID and advance its delivery stage.</p>
+            </div>
+            <span class="badge badge-accent">Validated Transitions</span>
+          </header>
+
+          <div id="status-success-banner" class="success-banner" role="status" aria-live="polite" hidden>
+            <div class="success-banner-content">
+              <span class="success-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div>
+                <strong class="success-banner-title">Delivery Status Updated</strong>
+                <p id="status-success-message" class="success-banner-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <section class="card track-search-card">
+            <form id="status-search-form" class="track-form" novalidate>
+              <div class="form-field" style="margin-bottom: 0;">
+                <label for="status-pkg-id-input">Find Package by Package ID</label>
+                <div class="track-input-group">
+                  <input id="status-pkg-id-input" type="text" placeholder="Enter Package ID (e.g. PKG001)" />
+                  <button class="btn btn-primary" type="submit">Find Package</button>
+                  <button id="status-clear-btn" class="btn btn-outline" type="button">Clear</button>
+                </div>
+                <span id="error-status-pkg-id" class="field-error" aria-live="polite"></span>
+              </div>
+            </form>
+          </section>
+
+          <div id="status-idle-state" class="card empty-state compact">
+            <h3>Search by Package ID to manage delivery status</h3>
+            <p>Transition rules: <strong>Pending</strong> (with assigned available agent) → <strong>In Transit</strong> → <strong>Delivered</strong>.</p>
+          </div>
+
+          <div id="status-not-found" class="card not-found-card" hidden>
+            <h3>Package Not Found</h3>
+            <p id="status-not-found-msg">No package matched that Package ID. Please check the ID and try again.</p>
+          </div>
+
+          <div id="status-manage-grid" class="status-manage-grid" hidden>
+            <section class="card summary-card" aria-labelledby="status-details-title">
+              <h2 id="status-details-title" class="card-title">Package &amp; Assignment Details</h2>
+              <p class="card-subtitle">Live record from PackageLinkedList</p>
+              <div id="status-pkg-details" class="info-list"></div>
+            </section>
+
+            <section class="card summary-card" aria-labelledby="status-controls-title">
+              <div class="card-header" style="margin-bottom: 12px;">
+                <div>
+                  <h2 id="status-controls-title" class="card-title">Status Controls</h2>
+                  <p class="card-subtitle">Advance delivery stage safely</p>
+                </div>
+                <span id="status-current-badge" class="status-badge status-pending">Pending</span>
+              </div>
+
+              <p id="status-rule-note" class="card-subtitle"></p>
+
+              <div id="status-control-actions" class="status-control-actions">
+                <button id="btn-mark-in-transit" class="btn btn-secondary" type="button">
+                  Mark as In Transit
+                </button>
+                <button id="btn-mark-delivered" class="btn btn-primary" type="button">
+                  Mark as Delivered
+                </button>
+              </div>
+
+              <div id="status-completed-lock" class="completed-lock-box" hidden>
+                <strong>Completed Delivery:</strong> This package is marked Delivered and cannot be reverted through status controls.
+              </div>
+            </section>
+          </div>
+
+          <!-- Day-wise Delivery Reports -->
+          <section class="card day-reports-section" aria-labelledby="day-reports-title">
+            <div class="day-reports-header">
+              <div>
+                <span class="eyebrow">Daily Breakdown</span>
+                <h2 id="day-reports-title" class="card-title">Day-wise Delivery Reports</h2>
+                <p class="card-subtitle">Inspect registrations and deliveries for a specific calendar date.</p>
+              </div>
+              <div class="day-reports-controls">
+                <label for="day-report-date" class="sr-only">Reporting Date</label>
+                <input id="day-report-date" class="day-date-input" type="date" />
+                <button id="export-day-csv-btn" class="btn btn-secondary btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  Export Day CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="day-stats-grid" aria-label="Selected Date Statistics">
+              <article class="day-stat-box">
+                <span class="stat-label">Registered on Date</span>
+                <div id="day-stat-registered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Delivered on Date</span>
+                <div id="day-stat-delivered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Pending (Day's Intake)</span>
+                <div id="day-stat-pending" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">In Transit (Day's Intake)</span>
+                <div id="day-stat-transit" class="day-stat-value">0</div>
+              </article>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Package ID</th>
+                    <th>Tracking ID</th>
+                    <th>Sender Name</th>
+                    <th>Receiver Name</th>
+                    <th>Assigned Agent</th>
+                    <th>Delivery Status</th>
+                    <th>Registration Date</th>
+                    <th>Delivered Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="day-report-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================== 8. DELIVERY REPORTS ==================== -->
+        <section id="section-delivery-reports" class="view-section" aria-labelledby="reports-heading" hidden>
+          <header class="page-header">
+            <div>
+              <span class="eyebrow">Analytics &amp; Insights</span>
+              <h1 id="reports-heading" class="page-title">Delivery Reports &amp; Analytics</h1>
+              <p class="page-subtitle">Live operational metrics, courier performance, and CSV export from PackageLinkedList.</p>
+            </div>
+            <button id="export-report-csv-btn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Export CSV
+            </button>
+          </header>
+
+          <!-- Part A: Analytics Summary Cards -->
+          <div class="reports-stats-grid" aria-label="Delivery and Personnel Summary">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Packages</span>
+              </div>
+              <div id="rep-total-packages" class="stat-value">0</div>
+              <div class="stat-meta">Linked-list nodes</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Pending Deliveries</span>
+              </div>
+              <div id="rep-pending-deliveries" class="stat-value">0</div>
+              <div class="stat-meta">Awaiting transit</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">In Transit</span>
+              </div>
+              <div id="rep-in-transit" class="stat-value">0</div>
+              <div class="stat-meta">Active routes</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Completed Deliveries</span>
+              </div>
+              <div id="rep-completed-deliveries" class="stat-value">0</div>
+              <div class="stat-meta">Marked Delivered</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Delivery Agents</span>
+              </div>
+              <div id="rep-total-agents" class="stat-value">0</div>
+              <div class="stat-meta">Registered personnel</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Available Agents</span>
+              </div>
+              <div id="rep-available-agents" class="stat-value">0</div>
+              <div class="stat-meta">Ready for dispatch</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Unavailable Agents</span>
+              </div>
+              <div id="rep-unavailable-agents" class="stat-value">0</div>
+              <div class="stat-meta">Off shift / busy</div>
+            </article>
+          </div>
+
+          <!-- Part B: Delivery Charts -->
+          <div class="reports-charts-grid">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Delivery Completion Rate</h2>
+                  <p class="card-subtitle">Percentage of total packages delivered</p>
+                </div>
+                <span id="rep-completion-badge" class="badge badge-accent">0%</span>
+              </div>
+              <div class="donut-chart-wrap">
+                <div id="rep-completion-ring" class="donut-ring" role="img" aria-label="Delivery completion percentage">
+                  <div class="donut-hole">
+                    <span id="rep-completion-pct" class="donut-pct">0%</span>
+                    <span class="donut-sub">Completed</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Package Status Distribution</h2>
+                  <p class="card-subtitle">Pending vs. In Transit vs. Delivered</p>
+                </div>
+              </div>
+              <div id="rep-status-chart" class="chart-bars"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Agent-Wise Assignments</h2>
+                  <p class="card-subtitle">Packages assigned per courier</p>
+                </div>
+              </div>
+              <div id="rep-agent-chart" class="chart-bars"></div>
+            </article>
+          </div>
+
+          <!-- Part C & D: Agent Performance & Recent Delivery Activity -->
+          <div class="reports-tables-grid">
+            <section class="card table-card" aria-labelledby="agent-perf-title">
+              <div class="card-header">
+                <div>
+                  <h2 id="agent-perf-title" class="card-title">Agent Performance Summary</h2>
+                  <p class="card-subtitle">Assigned, completed, and active deliveries per agent</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Agent ID</th>
+                      <th>Agent Name</th>
+                      <th>Assigned</th>
+                      <th>Completed</th>
+                      <th>Active</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rep-agent-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card table-card" aria-labelledby="recent-activity-title">
+              <div class="card-header">
+                <div>
+                  <h2 id="recent-activity-title" class="card-title">Recent Delivery Activity</h2>
+                  <p class="card-subtitle">Live package records from PackageLinkedList</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Package ID</th>
+                      <th>Tracking ID</th>
+                      <th>Receiver</th>
+                      <th>Assigned Agent</th>
+                      <th>Delivery Status</th>
+                      <th>Completed At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rep-activity-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Day-wise Delivery Reports -->
+          <section class="card day-reports-section" aria-labelledby="day-reports-title">
+            <div class="day-reports-header">
+              <div>
+                <span class="eyebrow">Daily Breakdown</span>
+                <h2 id="day-reports-title" class="card-title">Day-wise Delivery Reports</h2>
+                <p class="card-subtitle">Inspect registrations and deliveries for a specific calendar date.</p>
+              </div>
+              <div class="day-reports-controls">
+                <label for="day-report-date" class="sr-only">Reporting Date</label>
+                <input id="day-report-date" class="day-date-input" type="date" />
+                <button id="export-day-csv-btn" class="btn btn-secondary btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  Export Day CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="day-stats-grid" aria-label="Selected Date Statistics">
+              <article class="day-stat-box">
+                <span class="stat-label">Registered on Date</span>
+                <div id="day-stat-registered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Delivered on Date</span>
+                <div id="day-stat-delivered" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">Pending (Day's Intake)</span>
+                <div id="day-stat-pending" class="day-stat-value">0</div>
+              </article>
+              <article class="day-stat-box">
+                <span class="stat-label">In Transit (Day's Intake)</span>
+                <div id="day-stat-transit" class="day-stat-value">0</div>
+              </article>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Package ID</th>
+                    <th>Tracking ID</th>
+                    <th>Sender Name</th>
+                    <th>Receiver Name</th>
+                    <th>Assigned Agent</th>
+                    <th>Delivery Status</th>
+                    <th>Registration Date</th>
+                    <th>Delivered Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="day-report-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delivery Confirmation Modal -->
+  <div id="delivery-confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-dialog">
+      <h2 id="confirm-modal-title" class="modal-title">Confirm Package Delivery</h2>
+      <p class="modal-body-text">Are you sure you want to mark this package as <strong>Delivered</strong>? This will record the current system date and time and lock further status changes.</p>
+      <div id="confirm-delivery-summary" class="info-list" style="margin: 0;"></div>
+      <div class="modal-actions">
+        <button id="confirm-delivery-cancel" class="btn btn-outline" type="button">Cancel</button>
+        <button id="confirm-delivery-ok" class="btn btn-primary" type="button">Confirm Delivery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Package Confirmation Modal -->
+  <div id="delete-confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-dialog">
+      <h2 id="delete-modal-title" class="modal-title">Delete Package</h2>
+      <p class="modal-body-text">Are you sure you want to permanently remove this package from the Singly Linked List? Associated delivery agents will not be deleted.</p>
+      <div id="delete-confirm-summary" class="info-list" style="margin: 0;"></div>
+      <div id="delete-delivered-warning" class="modal-warning-box" hidden>
+        <strong>Delivered Package Warning:</strong> This package has already been marked <strong>Delivered</strong>. Deleting it will permanently remove its delivery record and completion timestamp from reports.
+      </div>
+      <div class="modal-actions">
+        <button id="confirm-delete-cancel" class="btn btn-outline" type="button">Cancel</button>
+        <button id="confirm-delete-ok" class="btn btn-danger" type="button">Delete Package</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="dataStructures.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
